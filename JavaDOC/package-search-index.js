@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"com.github.project.contract"},{"l":"com.github.project.exception"},{"l":"com.github.project.main"},{"l":"com.github.project.model"}];updateSearchResults();
