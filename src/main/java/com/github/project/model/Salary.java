@@ -33,9 +33,6 @@ import com.github.project.contract.UnaryCalculator;
  */
 public class Salary implements SalaryData {
 
-    /** Formatador de moeda brasileira (BRL) para exibição dos valores calculados. */
-    private static final NumberFormat BR_CURRENCY = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
-
     /** Salário recebido pelo cliente por hora trabalhada. */
     private final double salarioPorHora;
 
@@ -126,6 +123,13 @@ public class Salary implements SalaryData {
         return salarioLiquidoCalculado;
     }
 
+    public String getFormattedCurrency(double m) {
+        /** Formatador local de moeda brasileira (BRL) para exibição dos valores calculados. */
+        NumberFormat BR_CURRENCY = NumberFormat.getCurrencyInstance(Locale.of("pt", "BR"));
+
+        return BR_CURRENCY.format(m);
+    }
+
     /**
      * Retorna uma representação textual do demonstrativo salarial completo,
      * com todos os valores formatados na moeda brasileira (BRL).
@@ -140,10 +144,10 @@ public class Salary implements SalaryData {
         double sind  = sindicato().unaryOperation(bruto);
         double liq   = salarioLiquido().unaryOperation(bruto);
 
-        return "+ Salário Bruto : "   + BR_CURRENCY.format(bruto) + System.lineSeparator() +
-                "- IR (11%) : "        + BR_CURRENCY.format(ir)    + System.lineSeparator() +
-                "- INSS (8%) : "       + BR_CURRENCY.format(inss)  + System.lineSeparator() +
-                "- Sindicato (5%) : "  + BR_CURRENCY.format(sind)  + System.lineSeparator() +
-                "= Salário Líquido : " + BR_CURRENCY.format(liq)   + System.lineSeparator();
+        return "+ Salário Bruto : "   + getFormattedCurrency(bruto) + System.lineSeparator() +
+                "- IR (11%) : "        + getFormattedCurrency(ir)    + System.lineSeparator() +
+                "- INSS (8%) : "       + getFormattedCurrency(inss)  + System.lineSeparator() +
+                "- Sindicato (5%) : "  + getFormattedCurrency(sind)  + System.lineSeparator() +
+                "= Salário Líquido : " + getFormattedCurrency(liq)   + System.lineSeparator();
     }
 }
