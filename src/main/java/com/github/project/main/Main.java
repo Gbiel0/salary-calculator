@@ -4,6 +4,9 @@ import com.github.project.model.Client;
 
 import java.util.Scanner;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 /**
  * Ponto de entrada da aplicação salary-calculator.
  *
@@ -20,6 +23,7 @@ import java.util.Scanner;
  * @see Client
  */
 public class Main {
+    private static final Logger logger = LoggerFactory.getLogger(Main.class);
 
     /**
      * Método principal da aplicação.
@@ -36,8 +40,7 @@ public class Main {
         try(Scanner sc = new Scanner(System.in)) {
             Client.mostrarInformacoesDeSalario(sc);
         } catch(IllegalArgumentException e) {
-            System.err.println("ERRO: " + e.getMessage());
-            e.printStackTrace();
+            logger.error("Erro no processo de info.: ", e);
         }
     }
 }
