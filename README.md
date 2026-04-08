@@ -22,7 +22,7 @@ A partir de dois dados informados pelo usuário no console — salário por hora
 
 - [Java SE 19](https://www.oracle.com/java/technologies/javase/jdk19-archive-downloads.html)
 - [Apache Maven](https://maven.apache.org/)
-- [JUnit Jupiter 5.10.0](https://junit.org/junit5/)
+- [JUnit Jupiter 5.10.3](https://junit.org/junit5/)
 
 ---
 
